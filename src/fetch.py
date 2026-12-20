@@ -1,6 +1,6 @@
 import random
 import requests
-from filter import *
+from src import filter
 
 
 def fetch_problems():
@@ -67,20 +67,20 @@ def find_problem(*tags, rating=0, user=None):
     if problems is None:
         return None
 
-    matching_problems = filter_by_rating(problems, rating)
+    matching_problems = filter.filter_by_rating(problems, rating)
 
     if user:
         solved = fetch_solved(user)
         if solved is None:
             return None
-        matching_problems = remove_solved(matching_problems, solved)
+        matching_problems = filter.remove_solved(matching_problems, solved)
 
     if tags:
-        matching_problems = score_by_tags(matching_problems, tags)
-        matching_problems = keep_best(matching_problems)
+        matching_problems = filter.score_by_tags(matching_problems, tags)
+        matching_problems = filter.keep_best(matching_problems)
 
     if len(matching_problems) > 0:
-        return make_link(random.choice(matching_problems))
+        return random.choice(matching_problems)
     else:
         print("No problem found matching criteria")
         return None

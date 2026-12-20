@@ -1,11 +1,10 @@
-from fetch import *
-from filter import *
+from src import fetch
 
 
 def main():
     handle = "MoneyMula" # change into your handle
     rating = int(input("ENTER PROBLEM RATINGS: "))
-    raw = input("ENTER TAGS (comma separated) OR LEAVE EMPTY: ")
+    raw = input("ENTER TAGS (COMMA SEPERATED) OR LEAVE EMPTY: ")
 
     tags = []
     for tag in raw.split(","):
@@ -13,7 +12,7 @@ def main():
         if tag != "":
             tags.append(tag)
 
-    print(find_problem(*tags, rating=rating, user=handle))
+    print(fetch.make_link(fetch.find_problem(*tags, rating=rating, user=handle)))
     
 main()
 
