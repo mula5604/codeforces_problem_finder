@@ -1,6 +1,6 @@
 import random
 import requests
-from src import filter
+import filter
 
 
 def fetch_problems():

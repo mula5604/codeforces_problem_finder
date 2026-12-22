@@ -1,4 +1,4 @@
-from src import fetch
+import fetch
 
 
 def main():
