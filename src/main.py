@@ -4,15 +4,20 @@ import fetch
 def main():
     handle = "MoneyMula" # change into your handle
     rating = int(input("ENTER PROBLEM RATINGS: "))
-    raw = input("ENTER TAGS (COMMA SEPERATED) OR LEAVE EMPTY: ")
+    raw_tags = str(input("ENTER TAGS (COMMA SEPERATED) OR LEAVE EMPTY: "))
+    questions_after_2024 = str(input("ONLY SHOW PROBLEMS FROM 2024 ONWARDS? (YES/NO): ")).strip().upper()
+
+    newer = False
+    if questions_after_2024 in ["YES","Y"]:
+        newer = True
 
     tags = []
-    for tag in raw.split(","):
+    for tag in raw_tags.split(","):
         tag = tag.strip().lower()
         if tag != "":
             tags.append(tag)
 
-    print(fetch.make_link(fetch.find_problem(*tags, rating=rating, user=handle)))
+    print(fetch.make_link(fetch.find_problem(*tags, rating=rating, user=handle,newer=newer)))
     
 main()
 

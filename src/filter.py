@@ -77,17 +77,23 @@ def keep_best(problems):
     return best_problems
 
 
-def filter_by_contest_id(problems, min_contest_id):
+def filter_by_contest_id(problems):
     """ Return the problems from contests with an id at or above the given id, because contest ids increase over time.
     Args:
     problems: list of problems.
-    min_contest_id: the lowest contest id to include. Higher ids are newer.
 
     Return:
     A list of problems.
     """
-    # TODO: build this only if older problems become too easy
-    raise NotImplementedError
+    min_contest_id=1919
+    best_problems = []
+
+    for problem in problems:
+        if problem["contestId"] >= min_contest_id:
+            best_problems.append(problem)
+
+    return best_problems
+
 
 
 

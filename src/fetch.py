@@ -53,12 +53,13 @@ def make_link(problem):
 
 
 
-def find_problem(*tags, rating=0, user=None):
+def find_problem(*tags, rating=0, user=None,newer=False):
     """ Return a random codeforces problem matching criteria.
     Args:
     rating: the exact problem rating.
     handle: codeforces username.
     tags: Topics tag, ex(dp,math).
+    newer: if True, only include problems from early 2024 onwards.
 
     Return:
     A problem link or None if nothing matches.
@@ -78,6 +79,9 @@ def find_problem(*tags, rating=0, user=None):
     if tags:
         matching_problems = filter.score_by_tags(matching_problems, tags)
         matching_problems = filter.keep_best(matching_problems)
+
+    if newer:
+        matching_problems = filter.filter_by_contest_id(matching_problems)
 
     if len(matching_problems) > 0:
         return random.choice(matching_problems)
