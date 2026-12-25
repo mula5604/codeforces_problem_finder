@@ -1,6 +1,6 @@
 [project]
 name = "codeforces-problem-finder"
-version = "0.1.0"
+version = "0.1.1"
 description = "Picks a random Codeforces problem by rating and tags, and skips problems you've already solved."
 readme = "README.md"
 authors = [
@@ -23,7 +23,7 @@ dependencies = [
 
 [project.scripts]
 # Typing "problem-finder" runs main() in src/problem_finder/main.py
-problem-finder = "problem_finder.main:main"
+problem-finder = "problem_finder.__main__:main"
 
 [build-system]
 requires = ["setuptools>=80"]

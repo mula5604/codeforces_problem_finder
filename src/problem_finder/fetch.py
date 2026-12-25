@@ -76,12 +76,12 @@ def find_problem(*tags, rating=0, user=None,newer=False):
             return None
         matching_problems = filter.remove_solved(matching_problems, solved)
 
+    if newer:
+        matching_problems = filter.filter_by_contest_id(matching_problems)
+
     if tags:
         matching_problems = filter.score_by_tags(matching_problems, tags)
         matching_problems = filter.keep_best(matching_problems)
-
-    if newer:
-        matching_problems = filter.filter_by_contest_id(matching_problems)
 
     if len(matching_problems) > 0:
         return random.choice(matching_problems)
