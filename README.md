@@ -19,7 +19,7 @@ It asks for:
 - your Codeforces handle
 - a problem rating (for example `1200`)
 - tags, separated by commas (for example `dp, math`), or leave empty
-- whether to only show problems from 2024 onwards. Because that is around the time they have gotten harder from AI.
+- whether to only show problems from 2024 onwards (Because that is around the time they have gotten harder from AI)
 
 Problems matching the most tags are preferred.
 
