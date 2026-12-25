@@ -1,9 +1,15 @@
 from problem_finder import fetch
+from problem_finder import config
 
 
 def main():
-    handle = input("ENTER YOUR CODEFORCES HANDLE: ").strip()
-    rating = int(input("ENTER PROBLEM RATINGS: "))
+    read_handle = config.read_handle()
+    if read_handle == None or read_handle == "":
+        handle = input("ENTER YOUR CODEFORCES HANDLE: ").strip()
+    else:
+        handle = read_handle
+
+    rating = int(input("ENTER A PROBLEM RATING: "))
     raw_tags = str(input("ENTER TAGS (COMMA SEPARATED) OR LEAVE EMPTY: "))
     questions_after_2024 = str(input("ONLY SHOW PROBLEMS FROM 2024 ONWARDS? (YES/NO): ")).strip().upper()
 

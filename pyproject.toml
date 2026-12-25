@@ -1,6 +1,6 @@
 [project]
 name = "codeforces-problem-finder"
-version = "0.1.1"
+version = "0.2.0"
 description = "Picks a random Codeforces problem by rating and tags, and skips problems you've already solved."
 readme = "README.md"
 authors = [
@@ -17,14 +17,14 @@ dependencies = [
     "requests",
 ]
 
-# Put your GitHub username in, then remove the # from these two lines.
-# [project.urls]
-# "Source code" = "https://github.com/YOUR_USERNAME/codeforces_problem_finder"
-
 [project.scripts]
 # Typing "problem-finder" runs main() in src/problem_finder/main.py
 problem-finder = "problem_finder.__main__:main"
+problem-finder-setup = "problem_finder.config:setup_handle"
 
 [build-system]
 requires = ["setuptools>=80"]
 build-backend = "setuptools.build_meta"
+
+[project.urls]
+"Source code" = "https://github.com/mula5604/codeforces_problem_finder"

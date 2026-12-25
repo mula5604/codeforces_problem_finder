@@ -1,4 +1,7 @@
-super_secret_api_key.py 
+# config test file
+test_config.txt
+test_config_save.txt
+test_config_read.txt
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
