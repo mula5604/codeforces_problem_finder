@@ -4,29 +4,37 @@ Picks a random Codeforces problem by rating and tags, and skips problems you've 
 
 ## Setup
 
-1. Create and activate a virtual environment:
-   ```
-   python -m venv venv
-   venv\Scripts\Activate.ps1
-   ```
-2. Install the requirements:
-   ```
-   pip install -r requirements.txt
-   ```
+```
+pip install codeforces-problem-finder
+```
 
 ## Usage
 
-Run:
 ```
-python src/main.py
+problem-finder
 ```
-Enter a rating and, optionally, comma-separated tags (for example `dp, math`).
+
+It asks for:
+
+- your Codeforces handle
+- a problem rating (for example `1200`)
+- tags, separated by commas (for example `dp, math`), or leave empty
+- whether to only show problems from 2024 onwards
+
 Problems matching the most tags are preferred.
 
 ## How it works
 
 Uses the public Codeforces API (`problemset.problems` and `user.status`). No API key is needed.
 
-## Ideas for later
+## Development
 
-- Filter by newer contests using `contestId`
+From a clone of this repo, on Windows:
+
+```
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install -e .
+python -m pytest
+```
