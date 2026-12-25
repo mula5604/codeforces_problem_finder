@@ -13,10 +13,6 @@ Picks a random Codeforces problem by rating and tags, and skips problems you've 
    ```
    pip install -r requirements.txt
    ```
-3. Inside of main.py replace handle with your handle
-   ```
-   handle = "YOUR_HANDLE" 
-   ```
 
 ## Usage
 

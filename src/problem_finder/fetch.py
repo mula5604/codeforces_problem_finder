@@ -1,6 +1,6 @@
 import random
 import requests
-import filter
+from problem_finder import filter
 
 
 def fetch_problems():

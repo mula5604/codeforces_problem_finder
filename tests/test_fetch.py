@@ -1,4 +1,4 @@
-from src import fetch
+from problem_finder import fetch
 
 def test_fetch_problems():
     problems = fetch.fetch_problems()

@@ -1,6 +1,3 @@
-import requests
-
-
 def filter_by_rating(problems, rating):
     """ Return the problems with the exact rating.
     Args:
@@ -85,7 +82,7 @@ def filter_by_contest_id(problems):
     Return:
     A list of problems.
     """
-    min_contest_id=1919
+    min_contest_id = 1919 # early 2024 competiton
     best_problems = []
 
     for problem in problems:

@@ -1,8 +1,8 @@
-import fetch
+from problem_finder import fetch, filter
 
 
 def main():
-    handle = "MoneyMula" # change into your handle
+    handle = input("ENTER YOUR CODEFORCES HANDLE: ").strip()
     rating = int(input("ENTER PROBLEM RATINGS: "))
     raw_tags = str(input("ENTER TAGS (COMMA SEPERATED) OR LEAVE EMPTY: "))
     questions_after_2024 = str(input("ONLY SHOW PROBLEMS FROM 2024 ONWARDS? (YES/NO): ")).strip().upper()
@@ -19,6 +19,7 @@ def main():
 
     print(fetch.make_link(fetch.find_problem(*tags, rating=rating, user=handle,newer=newer)))
     
-main()
+if __name__ == "__main__":
+    main()
 
 
