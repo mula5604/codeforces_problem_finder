@@ -1,10 +1,10 @@
-from problem_finder import fetch, filter
+from problem_finder import fetch
 
 
 def main():
     handle = input("ENTER YOUR CODEFORCES HANDLE: ").strip()
     rating = int(input("ENTER PROBLEM RATINGS: "))
-    raw_tags = str(input("ENTER TAGS (COMMA SEPERATED) OR LEAVE EMPTY: "))
+    raw_tags = str(input("ENTER TAGS (COMMA SEPARATED) OR LEAVE EMPTY: "))
     questions_after_2024 = str(input("ONLY SHOW PROBLEMS FROM 2024 ONWARDS? (YES/NO): ")).strip().upper()
 
     newer = False
@@ -17,7 +17,9 @@ def main():
         if tag != "":
             tags.append(tag)
 
-    print(fetch.make_link(fetch.find_problem(*tags, rating=rating, user=handle,newer=newer)))
+    problem = fetch.find_problem(*tags, rating=rating, user=handle, newer=newer)
+    if problem is not None:
+        print(fetch.make_link(problem))
     
 if __name__ == "__main__":
     main()
